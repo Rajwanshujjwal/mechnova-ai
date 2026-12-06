@@ -1,5 +1,13 @@
+import sys
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+# Engineering core (D:\MECHNOVA-AI\engineering) ko import karne ke liye
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "engineering"))
+
+from app.api.shaft import router as shaft_router
 
 app = FastAPI(title="MECHNOVA AI")
 
@@ -10,13 +18,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(shaft_router)
+
 
 @app.get("/")
-def home():
+def root():
     return {
         "project": "MECHNOVA AI",
         "status": "running",
-        "message": "Intelligent Engineering. Faster Innovation."
+        "message": "Intelligent Engineering. Faster Innovation.",
     }
 
 
